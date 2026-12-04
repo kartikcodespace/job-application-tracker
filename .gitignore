@@ -1,0 +1,19 @@
+
+# Java compiled files
+*.class
+*.jar
+*.war
+
+# Maven build output
+backend/job-tracker/target/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# Environment secrets
+.env
