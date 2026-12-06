@@ -1,7 +1,12 @@
 
 package com.kartik.jobtracker.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 import java.time.LocalDate;
 
 @Entity
@@ -12,16 +17,28 @@ public class Job {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Company name cannot be empty")
     private String companyName;
 
+    @NotBlank(message = "Job role cannot be empty")
     private String jobRole;
 
+    @NotBlank(message = "Status cannot be empty")
     private String status;
 
+    @NotNull(message = "Application date is required")
     private LocalDate applicationDate;
+
+    // Many jobs can belong to one user
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
 
     public Job() {
     }
+
+    // Getters and Setters
 
     public Long getId() {
         return id;
@@ -61,5 +78,13 @@ public class Job {
 
     public void setApplicationDate(LocalDate applicationDate) {
         this.applicationDate = applicationDate;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

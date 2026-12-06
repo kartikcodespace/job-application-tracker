@@ -1,12 +1,23 @@
 
 package com.kartik.jobtracker.controller;
 
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.kartik.jobtracker.entity.Job;
 import com.kartik.jobtracker.service.JobService;
 
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/jobs")
@@ -18,22 +29,45 @@ public class JobController {
         this.jobService = jobService;
     }
 
+    // Create a job
     @PostMapping
-    public Job createJob(@RequestBody Job job) {
-        return jobService.createJob(job);
+    public ResponseEntity<Job> createJob(
+            @Valid @RequestBody Job job) {
+
+        Job savedJob = jobService.createJob(job);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(savedJob);
     }
 
+    // Get all jobs belonging to the logged-in user
     @GetMapping
-    public List<Job> getAllJobs() {
-        return jobService.getAllJobs();
+    public ResponseEntity<List<Job>> getAllJobs() {
+
+        return ResponseEntity.ok(
+                jobService.getAllJobs()
+        );
     }
+
+    // Update a job
     @PutMapping("/{id}")
-    public Job updateJob(@PathVariable Long id, @RequestBody Job job) {
-        return jobService.updateJob(id, job);
+    public ResponseEntity<Job> updateJob(
+            @PathVariable Long id,
+            @Valid @RequestBody Job job) {
+
+        Job updatedJob = jobService.updateJob(id, job);
+
+        return ResponseEntity.ok(updatedJob);
     }
+
+    // Delete a job
     @DeleteMapping("/{id}")
-    public void deleteJob(@PathVariable Long id) {
-      jobService.deleteJob(id);
+    public ResponseEntity<Void> deleteJob(
+            @PathVariable Long id) {
+
+        jobService.deleteJob(id);
+
+        return ResponseEntity.noContent().build();
     }
-    
 }
